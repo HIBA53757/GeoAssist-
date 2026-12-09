@@ -7,3 +7,7 @@ export async function loginUser(email,password){
     })
     return response.data
 }
+export async function getMe(){
+    const response = await instance.get("auth/me");
+    return response.data
+}
