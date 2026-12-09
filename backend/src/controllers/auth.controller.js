@@ -7,7 +7,6 @@ export async function login(req, res) {
     try {
         const { email, password } = req.body;
 
-        // Find user by email
         const user = await User.findOne({
             email: email
         }).select("+password");
@@ -18,7 +17,6 @@ export async function login(req, res) {
             });
         }
 
-        // Compare passwords
         const isPasswordValid = await bcrypt.compare(
             password,
             user.password
@@ -30,7 +28,6 @@ export async function login(req, res) {
             });
         }
 
-        // Generate JWT
         const token = jwt.sign(
             {
                 id: user._id,

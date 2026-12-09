@@ -10,7 +10,6 @@ export async function seedUsers() {
     try {
         await connectDB();
 
-        // Hash passwords
         const hashedPassword = await bcrypt.hash("123456", 10);
 
         const users = [
