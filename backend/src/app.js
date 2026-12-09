@@ -2,11 +2,13 @@ import express from "express"
 import cors from "cors"
 import authRoutes from "./routes/auth.routes.js"
 import sectorRoutes from './routes/sector.routes.js'
+import siteRoutes from "./routes/site.routes.js"
 const app = express()
 app.use(cors())
 app.use(express.json())
 
 app.use("/api/auth",authRoutes)
 app.use("/api/secteurs",sectorRoutes)
+qpp.use("/api/sites",siteRoutes)
 
 export default app;
