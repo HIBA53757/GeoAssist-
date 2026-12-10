@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{URL}}/api/intervention"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Panne électrique\",\r
+
+    \    \"description\": \"L'équipement ne fonctionne plus\",\r
+
+    \    \"site\": \"6b1983f8a2743bb4b2eaa6ad\"\r
+
+    }"
+auth:
+  type: bearer
+order: 7000

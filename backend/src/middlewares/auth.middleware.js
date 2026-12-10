@@ -1,5 +1,5 @@
 
-import jwt from "jsonwebtoken";
+import jwt from "jsonwebtoken";// to work withjwt token
 
 export function verifyToken(req, res, next) {
   const authHeader = req.headers.authorization;
