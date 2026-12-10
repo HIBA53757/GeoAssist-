@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{URL}}/api/technicien/me/position"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"location\": {\r
+
+    \        \"type\": \"Point\",\r
+
+    \        \"coordinates\": [-2.9287, 35.1688]\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 9000
