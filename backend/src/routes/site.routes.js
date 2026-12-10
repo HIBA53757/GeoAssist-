@@ -7,5 +7,6 @@ const router = express.Router();
 
 router.get("/",verifyToken,authorizeRole("client"),getSites)
 router.post("/", verifyToken, authorizeRole("client"), createSite)
+router.patch("/:id", verifyToken, authorizeRole("client"), updateSite)
 
 export default router;

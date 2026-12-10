@@ -51,4 +51,36 @@ export async function createSite(req, res, next) {
         next(error);
     }
 }
+export async function updateSite(req, res, next) {
+    try {
+        const { name, address } = req.body;
 
+        const site = await Site.findOne({
+            _id: req.params.id,
+            client: req.user.id
+        });
+
+        if (!site) {
+            return res.status(404).json({
+                message: "Site not found"
+            });
+        }
+        if (name !== undefined) {
+            site.name = name;
+        }
+
+        if (address !== undefined) {
+            site.address = address;
+        }
+
+        await site.save();
+
+        return res.status(200).json({
+            message: "Site updated successfully",
+            site
+        });
+
+    } catch (error) {
+        next(error);
+    }
+}
