@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{URL}}/api/sites"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"My Office\",\r
+
+    \    \"address\": \"Nador, Morocco\",\r
+
+    \    \"sector\": \"6b197857ed8eea6ec6f5975b\",\r
+
+    \    \"location\": {\r
+
+    \        \"type\": \"Point\",\r
+
+    \        \"coordinates\": [-2.9287, 35.1688]\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 5000

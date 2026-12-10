@@ -1,3 +1,8 @@
 $kind: collection
 variables:
-  URL: ""
+  - key: URL
+    value: ""
+    disabled: false
+  - key: json_web_token_0smr
+    secret: true
+    disabled: false

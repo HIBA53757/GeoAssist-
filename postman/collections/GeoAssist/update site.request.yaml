@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{URL}}/api/sites/6b1983f8a2743bb4b2eaa6ad"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"My New Office Name\",\r
+
+    \    \"address\": \"New Address, Nador\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 6000

@@ -9,6 +9,6 @@ app.use(express.json())
 
 app.use("/api/auth",authRoutes)
 app.use("/api/secteurs",sectorRoutes)
-qpp.use("/api/sites",siteRoutes)
+app.use("/api/sites",siteRoutes)
 
 export default app;

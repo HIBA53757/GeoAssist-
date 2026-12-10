@@ -1,4 +1,13 @@
 $kind: http-request
-url: ""
+url: "{{URL}}/api/secteurs?false=false"
 method: GET
+queryParams:
+  - key: "false"
+    value: "false"
+    disabled: false
+    description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0smr}}"
 order: 3000

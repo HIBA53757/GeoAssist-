@@ -1,11 +1,11 @@
 
 import express from "express";
-import { getSites } from "../controllers/site.controller.js";
+import { getSites , createSite ,updateSite } from "../controllers/site.controller.js";
 import {verifyToken,authorizeRole} from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
-router.get("/",verifyToken,authorizeRole("client"),getSites
-);
+router.get("/",verifyToken,authorizeRole("client"),getSites)
+router.post("/", verifyToken, authorizeRole("client"), createSite)
 
 export default router;
