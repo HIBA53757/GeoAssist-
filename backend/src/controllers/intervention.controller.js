@@ -52,3 +52,32 @@ export async function createIntervention(req, res, next) {
         next(error);
     }
 }
+export async function getInterventions(req, res, next) {
+    try {
+        const filter = {};
+
+        if (req.user.role === "client") {
+            filter.client = req.user.id;
+        } else if (req.user.role === "technicien") {
+            filter.technician = req.user.id;
+        }
+
+        if (req.query.status !== undefined) {
+            filter.status = req.query.status;
+        }
+
+        if (req.query.sector !== undefined) {
+            filter.sector = req.query.sector;
+        }
+        const interventions = await Intervention.find(filter)
+            .populate("site", "name address")
+            .populate("sector", "code label")
+            .populate("technician", "name email")
+            .sort({ createdAt: -1 });
+
+        return res.status(200).json(interventions);
+
+    } catch (error) {
+        next(error);
+    }
+}
