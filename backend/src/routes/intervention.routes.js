@@ -1,5 +1,5 @@
 import express from "express"
-import { createIntervention ,getInterventions , getNearbyInterventions} from "../controllers/intervention.controller.js"
+import { createIntervention ,getInterventions , getNearbyInterventions,claimIntervention} from "../controllers/intervention.controller.js"
 import { verifyToken , authorizeRole } from "../middlewares/auth.middleware.js"
 
 const router = express.Router()
@@ -7,4 +7,5 @@ const router = express.Router()
 router.post("/",verifyToken,authorizeRole("client"),createIntervention)
 router.get("/",verifyToken,authorizeRole("client"),getInterventions)
 router.get("/proches",verifyToken,authorizeRole("technicien"), getNearbyInterventions)
+router.patch("/:id/prise-en-charge",verifyToken,authorizeRole("technicien"),claimIntervention)
 export default router

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{URL}}/api/intervention/6b1bdd3438ed37f2bf6b69d2/prise-en-charge?radius=5"
+method: PATCH
+queryParams:
+  radius: "5"
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 12000
