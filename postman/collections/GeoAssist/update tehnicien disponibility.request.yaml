@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{URL}}/api/technicien/me/disponibilite"
+method: PATCH
+body:
+  type: json
+  content: "{\r\n    \"availability\": true\r\n}"
+order: 10000
