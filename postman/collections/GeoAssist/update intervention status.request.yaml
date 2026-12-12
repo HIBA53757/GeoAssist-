@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{URL}}/api/intervention/6b1bdd3438ed37f2bf6b69d2/statut"
+method: PATCH
+body:
+  type: json
+  content: "{\r\n    \"status\":\"en_cours\"\r\n}"
+order: 13000

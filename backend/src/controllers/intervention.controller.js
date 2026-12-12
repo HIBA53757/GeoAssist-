@@ -187,7 +187,6 @@ export async function getNearbyInterventions(req, res, next) {
     next(error);
   }
 }
-
 export async function claimIntervention(req, res, next) {
     try {
         const { id } = req.params;
@@ -318,4 +317,67 @@ export async function claimIntervention(req, res, next) {
         next(error);
     }
 }
+export async function updateInterventionStatus(req, res, next) {
+    try {
+        const { id } = req.params;
+        const { status } = req.body;
 
+        if (!["en_cours", "terminee"].includes(status)) {
+            return res.status(400).json({
+                message: "Invalid status"
+            });
+        }
+
+        const intervention = await Intervention.findById(id);
+
+        if (!intervention) {
+            return res.status(404).json({
+                message: "Intervention not found"
+            });
+        }
+
+        if (
+            !intervention.technician ||
+            intervention.technician.toString() !== req.user.id
+        ) {
+            return res.status(403).json({
+                message: "You are not assigned to this intervention"
+            });
+        }
+
+        if (
+            intervention.status === "affectee" &&
+            status === "en_cours"
+        ) {
+            intervention.status = "en_cours";
+        } 
+        else if (
+            intervention.status === "en_cours" &&
+            status === "terminee"
+        ) {
+            intervention.status = "terminee";
+            intervention.closedAt = new Date();
+        } 
+        else {
+            return res.status(409).json({
+                message: "Invalid status transition"
+            });
+        }
+
+        intervention.history.push({
+            status: status,
+            actor: req.user.id,
+            date: new Date()
+        });
+
+        await intervention.save();
+
+        return res.status(200).json({
+            message: "Intervention status updated successfully",
+            intervention
+        });
+
+    } catch (error) {
+        next(error);
+    }
+}
