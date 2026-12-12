@@ -381,3 +381,39 @@ export async function updateInterventionStatus(req, res, next) {
         next(error);
     }
 }
+export async function getInterventionById(req, res, next) {
+    try {
+        const { id } = req.params;
+
+        const intervention = await Intervention.findById(id)
+            .populate("client", "name email")
+            .populate("technician", "name email")
+            .populate("site", "name address")
+            .populate("sector", "code label");
+
+        if (!intervention) {
+            return res.status(404).json({
+                message: "Intervention not found"
+            });
+        }
+
+        const isClient =
+            intervention.client._id.toString() === req.user.id;
+
+        const isTechnician =
+            intervention.technician &&
+            intervention.technician._id.toString() === req.user.id;
+
+        if (!isClient && !isTechnician) {
+            return res.status(403).json({
+                message: "You are not allowed to view this intervention"
+            });
+        }
+        return res.status(200).json({
+            intervention
+        });
+
+    } catch (error) {
+        next(error);
+    }
+}
