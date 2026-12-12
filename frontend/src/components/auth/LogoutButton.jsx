@@ -1,18 +1,22 @@
 
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 
 function LogoutButton() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   function handleLogout() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
-    navigate("/login");
+    queryClient.clear();
+
+    navigate("/login", { replace: true });
   }
 
   return (
-    <button onClick={handleLogout}>
+    <button className="logout-button" onClick={handleLogout}>
       Logout
     </button>
   );

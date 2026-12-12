@@ -3,27 +3,74 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "../pages/Login.jsx";
 import ClientDashboard from "../pages/ClientDashboard.jsx";
-import TechnicianDashboard from "../pages/TechnicianDashoard.jsx";
+import TechnicianDashboard from "../pages/TechnicianDashboard.jsx";
+import PlaceholderPage from "../pages/PlaceholderPage.jsx";
 
+import ClientLayout from "../components/layout/ClientLayout.jsx";
+import TechnicianLayout from "../components/layout/TechnicianLayout.jsx";
 import ProtectedRoute from "../components/auth/ProtectedRoute.jsx";
 
 function AppRoutes() {
   return (
     <Routes>
-      {/* public */}
+      {/* Public route */}
       <Route path="/login" element={<Login />} />
 
-      {/* client */}
+      {/* Client routes */}
       <Route element={<ProtectedRoute role="client" />}>
-        <Route path="/client" element={<ClientDashboard />} />
+        <Route path="/client" element={<ClientLayout />}>
+          <Route index element={<ClientDashboard />} />
+
+          <Route
+            path="sites"
+            element={<PlaceholderPage title="My Sites" />}
+          />
+
+          <Route
+            path="interventions"
+            element={<PlaceholderPage title="My Interventions" />}
+          />
+
+          <Route
+            path="interventions/new"
+            element={<PlaceholderPage title="Report a Problem" />}
+          />
+
+          <Route
+            path="statistics"
+            element={<PlaceholderPage title="Statistics" />}
+          />
+        </Route>
       </Route>
 
-      {/* technician */}
+      {/* Technician routes */}
       <Route element={<ProtectedRoute role="technicien" />}>
-        <Route path="/technicien" element={<TechnicianDashboard />} />
+        <Route path="/technicien" element={<TechnicianLayout />}>
+          <Route index element={<TechnicianDashboard />} />
+
+          <Route
+            path="nearby"
+            element={<PlaceholderPage title="Nearby Interventions" />}
+          />
+
+          <Route
+            path="missions"
+            element={<PlaceholderPage title="My Missions" />}
+          />
+
+          <Route
+            path="position"
+            element={<PlaceholderPage title="My Position" />}
+          />
+
+          <Route
+            path="availability"
+            element={<PlaceholderPage title="Availability" />}
+          />
+        </Route>
       </Route>
 
-   
+      {/* Default routes */}
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
