@@ -270,6 +270,33 @@ button:disabled {
     padding: 20px;
   }
 }
+.site-card h1,
+.site-card h3 {
+  margin-bottom: 12px;
+}
+
+.site-card p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.site-card hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid #e2e8f0;
+}
+
+.secondary-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #561c24;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.secondary-link:hover {
+  text-decoration: underline;
+}
 
 /* ============================= */
 /* Sites Management */
@@ -388,4 +415,3 @@ button:disabled {
 .site-form button {
   margin-top: 15px;
 }
-

@@ -28,3 +28,11 @@ export async function createSite(siteData) {
   const response = await instance.post("/sites", siteData);
   return response.data;
 }
+export async function getInterventions() {
+  const response = await instance.get("/intervention");
+  return response.data;
+}
+export async function getInterventionById(id) {
+  const response = await instance.get(`/intervention/${id}`);
+  return response.data;
+}

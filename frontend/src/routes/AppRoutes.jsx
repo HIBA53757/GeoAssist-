@@ -6,6 +6,8 @@ import TechnicianDashboard from "../pages/TechnicianDashboard.jsx";
 import PlaceholderPage from "../pages/PlaceholderPage.jsx";
 import SitesPage from "../pages/SitesPage.jsx";
 import CreateSitePage from "../pages/CreateSitePage.jsx";
+import InterventionsPage from "../pages/InterventionsPage.jsx";
+import InterventionDetailsPage from "../pages/InterventionDetailsPage.jsx";
 
 import ClientLayout from "../components/layout/ClientLayout.jsx";
 import TechnicianLayout from "../components/layout/TechnicianLayout.jsx";
@@ -25,9 +27,10 @@ function AppRoutes() {
           <Route path="sites" element={<SitesPage />} />
           <Route path="sites/new" element={<CreateSitePage />} />
 
+          <Route path="interventions" element={<InterventionsPage />} />
           <Route
-            path="interventions"
-            element={<PlaceholderPage title="My Interventions" />}
+            path="interventions/:id"
+            element={<InterventionDetailsPage />}
           />
 
           <Route
