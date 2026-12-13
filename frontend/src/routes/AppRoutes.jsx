@@ -11,6 +11,7 @@ import InterventionDetailsPage from "../pages/InterventionDetailsPage.jsx";
 import CreateInterventionPage from "../pages/CreateInterventionPage.jsx";
 import TechnicianPositionPage from "../pages/TechnicianPositionPage.jsx";
 import TechnicianAvailabilityPage from "../pages/TechnicianAvailabilityPage.jsx";
+import NearbyInterventionsPage from "../pages/NearbyInterventionsPage.jsx";
 
 import ClientLayout from "../components/layout/ClientLayout.jsx";
 import TechnicianLayout from "../components/layout/TechnicianLayout.jsx";
@@ -53,10 +54,7 @@ function AppRoutes() {
         <Route path="/technicien" element={<TechnicianLayout />}>
           <Route index element={<TechnicianDashboard />} />
 
-          <Route
-            path="nearby"
-            element={<PlaceholderPage title="Nearby Interventions" />}
-          />
+          <Route path="nearby" element={<NearbyInterventionsPage />} />
 
           <Route
             path="missions"

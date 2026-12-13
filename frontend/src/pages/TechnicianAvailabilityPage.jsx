@@ -1,27 +1,42 @@
-import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { updateMyAvailability } from "../services/api.js";
+
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { getMe, updateMyAvailability } from "../services/api.js";
 
 function TechnicianAvailabilityPage() {
-  const [availability, setAvailability] = useState(false);
-  const [message, setMessage] = useState("");
+  const queryClient = useQueryClient();
+
+  const {
+    data: user,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["me"],
+    queryFn: getMe,
+  });
 
   const mutation = useMutation({
     mutationFn: updateMyAvailability,
-    onSuccess: (data) => {
-      setAvailability(data.availability);
-      setMessage(data.message);
-    },
-    onError: (error) => {
-      setMessage(
-        error.response?.data?.message || "Failed to update availability.",
-      );
+
+    onSuccess: async (response) => {
+      queryClient.setQueryData(["me"], (oldUser) => ({
+        ...oldUser,
+        availability: response.availability,
+      }));
+
+      await queryClient.invalidateQueries({
+        queryKey: ["me"],
+      });
     },
   });
 
   function handleToggle() {
-    setMessage("");
-    mutation.mutate(!availability);
+    mutation.mutate(!user.availability);
+  }
+
+  if (isLoading) return <p>Loading...</p>;
+
+  if (isError || !user) {
+    return <p className="error-message">Failed to load availability.</p>;
   }
 
   return (
@@ -36,7 +51,7 @@ function TechnicianAvailabilityPage() {
       <div className="form-card">
         <h3>Current Status</h3>
 
-        <p>{availability ? "Available" : "Unavailable"}</p>
+        <p>{user.availability ? "Available" : "Unavailable"}</p>
 
         <button
           type="button"
@@ -45,14 +60,21 @@ function TechnicianAvailabilityPage() {
         >
           {mutation.isPending
             ? "Updating..."
-            : availability
+            : user.availability
               ? "Set as Unavailable"
               : "Set as Available"}
         </button>
 
-        {message && (
-          <p className={mutation.isError ? "error-message" : "success-message"}>
-            {message}
+        {mutation.isError && (
+          <p className="error-message">
+            {mutation.error.response?.data?.message ||
+              "Failed to update availability."}
+          </p>
+        )}
+
+        {mutation.isSuccess && (
+          <p className="success-message">
+            Availability updated successfully.
           </p>
         )}
       </div>

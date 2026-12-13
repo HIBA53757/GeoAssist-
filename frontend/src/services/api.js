@@ -55,3 +55,20 @@ export async function updateMyAvailability(availability) {
 
   return response.data;
 }
+export async function getNearbyInterventions(radius) {
+  const response = await instance.get("/intervention/proches", {
+    params: {
+      radius,
+    },
+  });
+
+  return response.data;
+}
+export async function updateInterventionStatus(id, status) {
+  const response = await instance.patch(
+    `/intervention/${id}/status`,
+    { status }
+  );
+
+  return response.data;
+}
