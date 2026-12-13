@@ -57,7 +57,6 @@ export async function updateMyPosition(req, res, next) {
     next(error);
   }
 }
-
 export async function updateMyAvailability(req, res, next) {
   try {
     const { availability } = req.body;

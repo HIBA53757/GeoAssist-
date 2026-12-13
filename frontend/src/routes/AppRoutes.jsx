@@ -10,6 +10,7 @@ import InterventionsPage from "../pages/InterventionsPage.jsx";
 import InterventionDetailsPage from "../pages/InterventionDetailsPage.jsx";
 import CreateInterventionPage from "../pages/CreateInterventionPage.jsx";
 import TechnicianPositionPage from "../pages/TechnicianPositionPage.jsx";
+import TechnicianAvailabilityPage from "../pages/TechnicianAvailabilityPage.jsx";
 
 import ClientLayout from "../components/layout/ClientLayout.jsx";
 import TechnicianLayout from "../components/layout/TechnicianLayout.jsx";
@@ -62,12 +63,9 @@ function AppRoutes() {
             element={<PlaceholderPage title="My Missions" />}
           />
 
-         <Route path="position" element={<TechnicianPositionPage />} />
+          <Route path="position" element={<TechnicianPositionPage />} />
 
-          <Route
-            path="availability"
-            element={<PlaceholderPage title="Availability" />}
-          />
+          <Route path="availability" element={<TechnicianAvailabilityPage />} />
         </Route>
       </Route>
 

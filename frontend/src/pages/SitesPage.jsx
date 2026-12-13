@@ -1,17 +1,11 @@
-
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { getSites } from "../services/api.js";
 
 function SitesPage() {
-  const {
-    data,
-    isLoading,
-    isError,
-    error
-  } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["sites"],
-    queryFn: getSites
+    queryFn: getSites,
   });
 
   if (isLoading) {
@@ -26,9 +20,7 @@ function SitesPage() {
     );
   }
 
-  const sites = Array.isArray(data)
-    ? data
-    : data?.sites || data?.data || [];
+  const sites = Array.isArray(data) ? data : data?.sites || data?.data || [];
 
   return (
     <div>
@@ -44,9 +36,7 @@ function SitesPage() {
       </div>
 
       {sites.length === 0 ? (
-        <p className="empty-message">
-          You haven't added any sites yet.
-        </p>
+        <p className="empty-message">You haven't added any sites yet.</p>
       ) : (
         <div className="sites-grid">
           {sites.map((site) => (

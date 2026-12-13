@@ -1,14 +1,10 @@
-
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
 
 import LocationPicker from "../components/sites/LocationPicker.jsx";
 
-import {
-  getActiveSectors,
-  createSite
-} from "../services/api.js";
+import { getActiveSectors, createSite } from "../services/api.js";
 
 function CreateSitePage() {
   const navigate = useNavigate();
@@ -23,10 +19,10 @@ function CreateSitePage() {
   const {
     data: sectorsData,
     isLoading: sectorsLoading,
-    isError: sectorsError
+    isError: sectorsError,
   } = useQuery({
     queryKey: ["sectors", "active"],
-    queryFn: getActiveSectors
+    queryFn: getActiveSectors,
   });
 
   const sectors = Array.isArray(sectorsData)
@@ -39,11 +35,11 @@ function CreateSitePage() {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["sites"]
+        queryKey: ["sites"],
       });
 
       navigate("/client/sites");
-    }
+    },
   });
 
   function handleSubmit(event) {
@@ -59,11 +55,8 @@ function CreateSitePage() {
       sector,
       location: {
         type: "Point",
-        coordinates: [
-          location.longitude,
-          location.latitude
-        ]
-      }
+        coordinates: [location.longitude, location.latitude],
+      },
     };
 
     createMutation.mutate(siteData);
@@ -84,11 +77,7 @@ function CreateSitePage() {
 
       {sectorsLoading && <p>Loading sectors...</p>}
 
-      {sectorsError && (
-        <p className="error-message">
-          Failed to load sectors.
-        </p>
-      )}
+      {sectorsError && <p className="error-message">Failed to load sectors.</p>}
 
       {!sectorsLoading && !sectorsError && (
         <form className="site-form" onSubmit={handleSubmit}>
@@ -144,9 +133,7 @@ function CreateSitePage() {
           </div>
 
           {!location && (
-            <p className="map-warning">
-              Please select a location on the map.
-            </p>
+            <p className="map-warning">Please select a location on the map.</p>
           )}
 
           {createMutation.isError && (
@@ -160,9 +147,7 @@ function CreateSitePage() {
             type="submit"
             disabled={!location || createMutation.isPending}
           >
-            {createMutation.isPending
-              ? "Creating..."
-              : "Create Site"}
+            {createMutation.isPending ? "Creating..." : "Create Site"}
           </button>
         </form>
       )}

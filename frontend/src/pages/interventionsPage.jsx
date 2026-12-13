@@ -1,17 +1,11 @@
-
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { getInterventions } from "../services/api.js";
 
 function InterventionsPage() {
-  const {
-    data,
-    isLoading,
-    isError,
-    error
-  } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["interventions"],
-    queryFn: getInterventions
+    queryFn: getInterventions,
   });
 
   const interventions = Array.isArray(data)
@@ -49,8 +43,7 @@ function InterventionsPage() {
 
               <p>{intervention.description}</p>
               <p>
-                <strong>Site:</strong>{" "}
-                {intervention.site?.name || "Unknown"}
+                <strong>Site:</strong> {intervention.site?.name || "Unknown"}
               </p>
               <p>
                 <strong>Sector:</strong>{" "}
@@ -59,8 +52,7 @@ function InterventionsPage() {
                   "Unknown"}
               </p>
               <p>
-                <strong>Status:</strong>{" "}
-                {intervention.status}
+                <strong>Status:</strong> {intervention.status}
               </p>
               <p>
                 <strong>Created:</strong>{" "}

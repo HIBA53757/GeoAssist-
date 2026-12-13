@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { updateMyPosition } from "../services/api.js";
@@ -14,10 +13,8 @@ function TechnicianPositionPage() {
       setMessage(data.message || "Position updated successfully.");
     },
     onError: (error) => {
-      setMessage(
-        error.response?.data?.message || "Failed to update position."
-      );
-    }
+      setMessage(error.response?.data?.message || "Failed to update position.");
+    },
   });
 
   function getCurrentPosition() {
@@ -36,11 +33,13 @@ function TechnicianPositionPage() {
       },
       (error) => {
         if (error.code === error.PERMISSION_DENIED) {
-          setMessage("Location permission denied. Enter your position manually.");
+          setMessage(
+            "Location permission denied. Enter your position manually.",
+          );
         } else {
           setMessage("Unable to get your position. Try manual entry.");
         }
-      }
+      },
     );
   }
 
@@ -67,7 +66,7 @@ function TechnicianPositionPage() {
 
     mutation.mutate({
       type: "Point",
-      coordinates: [lng, lat]
+      coordinates: [lng, lat],
     });
   }
 
@@ -115,7 +114,9 @@ function TechnicianPositionPage() {
           </div>
 
           {message && (
-            <p className={mutation.isError ? "error-message" : "success-message"}>
+            <p
+              className={mutation.isError ? "error-message" : "success-message"}
+            >
               {message}
             </p>
           )}

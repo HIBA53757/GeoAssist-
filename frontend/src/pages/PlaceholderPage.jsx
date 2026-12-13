@@ -1,4 +1,3 @@
-
 function PlaceholderPage({ title }) {
   return (
     <div>

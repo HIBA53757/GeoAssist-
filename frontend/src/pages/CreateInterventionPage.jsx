@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
@@ -18,34 +17,30 @@ function CreateInterventionPage() {
   const {
     data: sitesData,
     isLoading: sitesLoading,
-    isError: sitesError
+    isError: sitesError,
   } = useQuery({
     queryKey: ["sites"],
-    queryFn: getSites
+    queryFn: getSites,
   });
 
   // Load active sectors
   const {
     data: sectorsData,
     isLoading: sectorsLoading,
-    isError: sectorsError
+    isError: sectorsError,
   } = useQuery({
     queryKey: ["active-sectors"],
-    queryFn: getActiveSectors
+    queryFn: getActiveSectors,
   });
 
-  const sites = Array.isArray(sitesData)
-    ? sitesData
-    : sitesData?.sites || [];
+  const sites = Array.isArray(sitesData) ? sitesData : sitesData?.sites || [];
 
   const sectors = Array.isArray(sectorsData)
     ? sectorsData
     : sectorsData?.sectors || [];
 
   // Find selected site
-  const site = sites.find(
-    (item) => item._id === selectedSite
-  );
+  const site = sites.find((item) => item._id === selectedSite);
 
   // Create intervention
   const mutation = useMutation({
@@ -53,11 +48,11 @@ function CreateInterventionPage() {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["interventions"]
+        queryKey: ["interventions"],
       });
 
       navigate("/client/interventions");
-    }
+    },
   });
 
   function handleSubmit(e) {
@@ -70,7 +65,7 @@ function CreateInterventionPage() {
     mutation.mutate({
       title: title.trim(),
       description: description.trim(),
-      site: selectedSite
+      site: selectedSite,
     });
   }
 
@@ -79,16 +74,14 @@ function CreateInterventionPage() {
   }
 
   if (sitesError || sectorsError) {
-    return (
-      <p className="error-message">
-        Failed to load sites or sectors.
-      </p>
-    );
+    return <p className="error-message">Failed to load sites or sectors.</p>;
   }
 
-  const activeSite = site && sectors.some(
-    (sector) => sector._id === site.sector?._id || sector._id === site.sector
-  );
+  const activeSite =
+    site &&
+    sectors.some(
+      (sector) => sector._id === site.sector?._id || sector._id === site.sector,
+    );
 
   return (
     <div>
@@ -162,7 +155,9 @@ function CreateInterventionPage() {
 
               <p>
                 <strong>Sector:</strong>{" "}
-                {site.sector?.label || site.sector?.code || "See site information"}
+                {site.sector?.label ||
+                  site.sector?.code ||
+                  "See site information"}
               </p>
 
               {!activeSite && (
@@ -180,10 +175,7 @@ function CreateInterventionPage() {
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={mutation.isPending || !activeSite}
-          >
+          <button type="submit" disabled={mutation.isPending || !activeSite}>
             {mutation.isPending ? "Submitting..." : "Submit Report"}
           </button>
         </form>

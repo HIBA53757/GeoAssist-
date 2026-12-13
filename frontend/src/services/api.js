@@ -47,4 +47,11 @@ export async function updateMyPosition(location) {
 
   return response.data;
 }
+export async function updateMyAvailability(availability) {
+  const response = await instance.patch(
+    "/technicien/me/disponibilite",
+    { availability }
+  );
 
+  return response.data;
+}
