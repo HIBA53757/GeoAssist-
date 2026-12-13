@@ -8,6 +8,7 @@ import SitesPage from "../pages/SitesPage.jsx";
 import CreateSitePage from "../pages/CreateSitePage.jsx";
 import InterventionsPage from "../pages/InterventionsPage.jsx";
 import InterventionDetailsPage from "../pages/InterventionDetailsPage.jsx";
+import CreateInterventionPage from "../pages/CreateInterventionPage.jsx";
 
 import ClientLayout from "../components/layout/ClientLayout.jsx";
 import TechnicianLayout from "../components/layout/TechnicianLayout.jsx";
@@ -35,7 +36,7 @@ function AppRoutes() {
 
           <Route
             path="interventions/new"
-            element={<PlaceholderPage title="Report a Problem" />}
+            element={<CreateInterventionPage />}
           />
 
           <Route

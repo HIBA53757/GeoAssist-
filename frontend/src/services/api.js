@@ -36,3 +36,8 @@ export async function getInterventionById(id) {
   const response = await instance.get(`/intervention/${id}`);
   return response.data;
 }
+
+export async function createIntervention(interventionData) {
+  const response = await instance.post("/intervention", interventionData);
+  return response.data;
+}
