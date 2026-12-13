@@ -271,3 +271,121 @@ button:disabled {
   }
 }
 
+/* ============================= */
+/* Sites Management */
+/* ============================= */
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.page-heading h1 {
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.page-heading p {
+  color: #777;
+}
+
+.primary-link,
+.secondary-link {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.primary-link {
+  background-color: #2563eb;
+  color: white;
+}
+
+.primary-link:hover {
+  background-color: #1d4ed8;
+}
+
+.secondary-link {
+  background-color: #e5e7eb;
+  color: #333;
+}
+
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.site-card {
+  background-color: white;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.site-card h3 {
+  color: #2563eb;
+  margin-bottom: 15px;
+}
+
+.site-card p {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.empty-message {
+  padding: 25px;
+  background-color: white;
+  border-radius: 8px;
+  color: #777;
+}
+
+.site-form {
+  max-width: 750px;
+  padding: 25px;
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.site-form select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 15px;
+  background-color: white;
+}
+
+.site-form select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.location-picker {
+  margin-top: 10px;
+}
+
+.map-help,
+.coordinates {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.map-warning {
+  margin-bottom: 15px;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.site-form button {
+  margin-top: 15px;
+}
+

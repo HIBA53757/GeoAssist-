@@ -1,10 +1,11 @@
-
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "../pages/Login.jsx";
 import ClientDashboard from "../pages/ClientDashboard.jsx";
 import TechnicianDashboard from "../pages/TechnicianDashboard.jsx";
 import PlaceholderPage from "../pages/PlaceholderPage.jsx";
+import SitesPage from "../pages/SitesPage.jsx";
+import CreateSitePage from "../pages/CreateSitePage.jsx";
 
 import ClientLayout from "../components/layout/ClientLayout.jsx";
 import TechnicianLayout from "../components/layout/TechnicianLayout.jsx";
@@ -21,10 +22,8 @@ function AppRoutes() {
         <Route path="/client" element={<ClientLayout />}>
           <Route index element={<ClientDashboard />} />
 
-          <Route
-            path="sites"
-            element={<PlaceholderPage title="My Sites" />}
-          />
+          <Route path="sites" element={<SitesPage />} />
+          <Route path="sites/new" element={<CreateSitePage />} />
 
           <Route
             path="interventions"
