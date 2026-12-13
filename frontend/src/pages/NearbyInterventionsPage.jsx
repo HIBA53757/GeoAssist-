@@ -1,10 +1,14 @@
+
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
-import { getNearbyInterventions } from "../services/api.js";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  getNearbyInterventions,
+  claimIntervention,
+} from "../services/api.js";
 
 function NearbyInterventionsPage() {
   const [radius, setRadius] = useState(5);
+  const queryClient = useQueryClient();
 
   const {
     data,
@@ -16,6 +20,20 @@ function NearbyInterventionsPage() {
     queryKey: ["nearby-interventions", radius],
     queryFn: () => getNearbyInterventions(radius),
     retry: false,
+  });
+
+  const claimMutation = useMutation({
+    mutationFn: (id) => claimIntervention(id, radius),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["nearby-interventions"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["my-missions"],
+      });
+    },
   });
 
   const interventions = data?.interventions || [];
@@ -54,14 +72,21 @@ function NearbyInterventionsPage() {
         </p>
       )}
 
+      {claimMutation.isError && (
+        <p className="error-message">
+          {claimMutation.error.response?.data?.message ||
+            "Failed to claim intervention"}
+        </p>
+      )}
+
       {!isLoading && !isError && (
         <>
-          <p>
-            {data?.count || 0} intervention(s) found
-          </p>
+          <p>{data?.count || 0} intervention(s) found</p>
 
           {interventions.length === 0 ? (
-            <p>No nearby interventions found.</p>
+            <p className="empty-message">
+              No nearby interventions found.
+            </p>
           ) : (
             <div className="interventions-list">
               {interventions.map((intervention) => (
@@ -93,12 +118,17 @@ function NearbyInterventionsPage() {
                     {intervention.distanceKm?.toFixed(2)} km
                   </p>
 
-                  <Link
-                    to={`/technicien/missions`}
-                    className="btn-primary"
+                  <button
+                    className="claim-button"
+                    onClick={() =>
+                      claimMutation.mutate(intervention._id)
+                    }
+                    disabled={claimMutation.isPending}
                   >
-                    View Missions
-                  </Link>
+                    {claimMutation.isPending
+                      ? "Claiming..."
+                      : "Prendre en charge"}
+                  </button>
                 </div>
               ))}
             </div>

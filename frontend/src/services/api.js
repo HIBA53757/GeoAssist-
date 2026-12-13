@@ -72,3 +72,13 @@ export async function updateInterventionStatus(id, status) {
 
   return response.data;
 }
+export async function claimIntervention(id, radius) {
+  const response = await instance.patch(
+    `/intervention/${id}/prise-en-charge`,
+    {},
+    {
+      params: { radius },
+    }
+  );
+  return response.data;
+}

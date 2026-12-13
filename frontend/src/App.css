@@ -698,3 +698,27 @@ button:disabled {
     width: 100%;
   }
 }
+
+.claim-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.claim-button:hover {
+  background-color: #1d4ed8;
+}
+
+.claim-button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
